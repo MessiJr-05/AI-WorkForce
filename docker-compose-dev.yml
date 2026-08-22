@@ -1,0 +1,9 @@
+# Dev override for docker-compose.yml - copy JWT dev settings
+version: '3.8'
+services:
+  command-gateway:
+    environment:
+      AI_WORKFORCE_JWT_DEV_MODE: true
+      AI_WORKFORCE_JWT_VERIFY_SIGNATURE: false
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI: ''
+

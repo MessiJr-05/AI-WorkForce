@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+                             https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.ai_workforce</groupId>
+    <artifactId>ai_workforce-platform-backend</artifactId>
+    <version>1.0.0-SNAPSHOT</version>
+    <packaging>pom</packaging>
+
+    <name>AI_workForce Platform Backend</name>
+    <description>Multi-module Maven Project</description>
+
+    <modules>
+        <module>services/common</module>
+        <module>services/event-bus</module>
+        <module>services/audit-ledger-service</module>
+        <module>services/policy-engine</module>
+        <module>services/policy-service</module>
+        <module>services/audit-service</module>
+        <module>services/ai_workforce-orchestration-foundation</module>
+        <module>services/tenant-provisioning-service</module>
+        <module>services/nightly-usage-aggregation-lambda</module>
+        <module>services/identity-access-service</module>
+        <module>services/command-gateway</module>
+        <module>services/template-engine-module</module>
+        <module>services/rule-eval-foundation-module</module>
+        <module>services/booking-module</module>
+        <module>services/crm-service</module>
+        <module>services/consent-service</module>
+        <module>services/notification-service</module>
+        <module>services/data-integration-service</module>
+        <module>services/export-control-service</module>
+        <module>services/schema-inheritance-service</module>
+        <module>services/ai-governance-service</module>
+        <module>services/compliance-simulation-service</module>
+        <module>services/release-gate-service</module>
+        <module>services/rls-engine-service</module>
+        <module>services/workflow-engine-service</module>
+        <module>services/admin-os-service</module>
+        <module>services/knowledge-service</module>
+        <module>services/telephony-execution-service</module>
+        <module>services/ui-governance-service</module>
+        <module>services/form-service</module>
+        <module>services/catalog-inventory-service</module>
+        <module>services/marketplace-service</module>
+        <module>services/global-settings-service</module>
+        <module>services/super-admin-service</module>
+        <module>services/tenant-management-service</module>
+        <module>services/concierge-service</module>
+        <module>services/support-service</module>
+        <module>services/localization-service</module>
+        <module>services/reliability-service</module>
+        <module>services/data-cleanup-service</module>
+        <module>services/internal-ops-service</module>
+    </modules>
+
+
+    <properties>
+        <java.version>21</java.version>
+        <spring-boot.version>3.5.14</spring-boot.version>
+        <tomcat.version>10.1.55</tomcat.version>
+        <maven.compiler.release>21</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <lombok.version>1.18.34</lombok.version>
+
+        <sonar.organization>ai_workforce-llc</sonar.organization>
+        <sonar.projectKey>AI_WORKFORCE-LLC_ai_workforce-platform-backend</sonar.projectKey>
+        <sonar.host.url>https://sonarcloud.io</sonar.host.url>
+
+        <sonar.coverage.jacoco.xmlReportPaths>
+            ${maven.multiModuleProjectDirectory}/target/site/jacoco-aggregate/jacoco.xml,${maven.multiModuleProjectDirectory}/services/common/target/site/jacoco/jacoco.xml,${maven.multiModuleProjectDirectory}/services/data-cleanup-service/target/site/jacoco/jacoco.xml,${maven.multiModuleProjectDirectory}/services/event-bus/target/site/jacoco/jacoco.xml,${maven.multiModuleProjectDirectory}/services/audit-ledger-service/target/site/jacoco/jacoco.xml,${maven.multiModuleProjectDirectory}/services/audit-service/target/site/jacoco/jacoco.xml,${maven.multiModuleProjectDirectory}/services/policy-engine/target/site/jacoco/jacoco.xml,${maven.multiModuleProjectDirectory}/services/ai_workforce-orchestration-foundation/target/site/jacoco/jacoco.xml,${maven.multiModuleProjectDirectory}/services/tenant-provisioning-service/target/site/jacoco/jacoco.xml,${maven.multiModuleProjectDirectory}/services/identity-access-service/target/site/jacoco/jacoco.xml,${maven.multiModuleProjectDirectory}/services/super-admin-service/target/site/jacoco/jacoco.xml,${maven.multiModuleProjectDirectory}/services/command-gateway/target/site/jacoco/jacoco.xml,${maven.multiModuleProjectDirectory}/services/template-engine-module/target/site/jacoco/jacoco.xml,${maven.multiModuleProjectDirectory}/services/rule-eval-foundation-module/target/site/jacoco/jacoco.xml,${maven.multiModuleProjectDirectory}/services/booking-module/target/site/jacoco/jacoco.xml,${maven.multiModuleProjectDirectory}/services/crm-service/target/site/jacoco/jacoco.xml,${maven.multiModuleProjectDirectory}/services/knowledge-service/target/site/jacoco/jacoco.xml,${maven.multiModuleProjectDirectory}/services/export-control-service/target/site/jacoco/jacoco.xml,${maven.multiModuleProjectDirectory}/services/workflow-engine-service/target/site/jacoco/jacoco.xml,${maven.multiModuleProjectDirectory}/services/ai-governance-service/target/site/jacoco/jacoco.xml,${maven.multiModuleProjectDirectory}/services/telephony-execution-service/target/site/jacoco/jacoco.xml,${maven.multiModuleProjectDirectory}/services/notification-service/target/site/jacoco/jacoco.xml,${maven.multiModuleProjectDirectory}/services/reliability-service/target/site/jacoco/jacoco.xml,${maven.multiModuleProjectDirectory}/services/release-gate-service/target/site/jacoco/jacoco.xml,${maven.multiModuleProjectDirectory}/services/tenant-management-service/target/site/jacoco/jacoco.xml
+        </sonar.coverage.jacoco.xmlReportPaths>
+        <sonar.coverage.exclusions>**/src/main/java/**/*Application.java,**/src/main/java/**/api/*Controller.java,**/src/main/java/**/api/dto/**,**/src/main/java/**/command/CommandResult.java,**/src/main/java/**/command/impl/**/*Command.java,**/src/main/java/**/command/impl/**/*Result.java,**/src/main/java/**/command/impl/DefaultCommandGateway.java,**/src/main/java/**/command/handler/booking/**,**/src/main/java/**/command/handler/tenant/**,**/src/main/java/**/command/handler/user/**,**/src/main/java/**/command/registry/**,**/src/main/java/**/common/exception/**,**/src/main/java/**/common/util/**,**/src/main/java/**/config/CommandHandlerConfiguration.java,**/src/main/java/**/config/GatewayDatadogConfig.java,**/src/main/java/**/config/JsonSchemaConfig.java,**/src/main/java/**/config/PlatformJwtDecoderConfig.java,**/src/main/java/**/config/SecurityConfig.java,**/src/main/java/**/dashboard/*Dtos.java,**/src/main/java/**/domain/entity/**,**/src/main/java/**/domain/repository/**,**/src/main/java/**/entity/**,**/src/main/java/**/filter/**,**/src/main/java/**/infrastructure/**,**/src/main/java/**/repository/**,**/src/main/java/**/sanity/client/**,**/src/main/java/**/sanity/config/**,**/src/main/java/**/sanity/service/**,**/src/main/java/**/security/**,**/src/main/java/**/service/CedarPolicyEvaluationService.java,**/src/main/java/**/service/IdempotencyService.java,**/src/main/java/**/service/ReadQueryAuditServiceImpl.java,**/src/main/java/**/superadminops/*Controller.java,**/src/main/java/**/*Dto.java,**/src/main/java/**/*Dtos.java,**/src/main/java/**/*Request.java,**/src/main/java/**/*Response.java,**/src/main/java/**/utils/**,**/src/main/java/**/validation/**</sonar.coverage.exclusions>
+        <sonar.cpd.exclusions>**/src/main/java/**/command/handler/**,**/src/main/java/**/command/impl/**/*Command.java,**/src/main/java/**/command/impl/**/*Result.java</sonar.cpd.exclusions>
+    </properties>
+
+    <dependencyManagement>
+        <dependencies>
+
+            <dependency>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-dependencies</artifactId>
+                <version>${spring-boot.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+
+            <dependency>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-starter-oauth2-resource-server</artifactId>
+                <version>${spring-boot.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.lz4</groupId>
+                <artifactId>lz4-java</artifactId>
+                <version>1.8.1</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.testcontainers</groupId>
+                <artifactId>testcontainers-bom</artifactId>
+                <version>1.20.4</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+
+            <!-- Spring Boot Starter AOP -->
+            <dependency>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-starter-aop</artifactId>
+                <version>${spring-boot.version}</version>
+            </dependency>
+
+            <!-- JSON Schema Validator with Jackson exclusions to avoid conflicts -->
+            <dependency>
+                <groupId>com.networknt</groupId>
+                <artifactId>json-schema-validator</artifactId>
+                <version>3.0.1</version>
+                <exclusions>
+                    <exclusion>
+                        <groupId>com.fasterxml.jackson.core</groupId>
+                        <artifactId>jackson-core</artifactId>
+                    </exclusion>
+                    <exclusion>
+                        <groupId>com.fasterxml.jackson.core</groupId>
+                        <artifactId>jackson-databind</artifactId>
+                    </exclusion>
+                    <exclusion>
+                        <groupId>com.fasterxml.jackson.core</groupId>
+                        <artifactId>jackson-annotations</artifactId>
+                    </exclusion>
+                </exclusions>
+            </dependency>
+
+
+        </dependencies>
+    </dependencyManagement>
+
+    <!-- Build -->
+    <build>
+
+        <pluginManagement>
+            <plugins>
+
+                <plugin>
+                    <groupId>org.springframework.boot</groupId>
+                    <artifactId>spring-boot-maven-plugin</artifactId>
+                    <version>${spring-boot.version}</version>
+                </plugin>
+
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-compiler-plugin</artifactId>
+                    <version>3.11.0</version>
+                </plugin>
+
+                <plugin>
+                    <groupId>org.sonarsource.scanner.maven</groupId>
+                    <artifactId>sonar-maven-plugin</artifactId>
+                    <version>3.11.0.3922</version>
+                </plugin>
+
+            </plugins>
+        </pluginManagement>
+
+        <plugins>
+
+            <!-- JaCoCo -->
+            <plugin>
+                <groupId>org.jacoco</groupId>
+                <artifactId>jacoco-maven-plugin</artifactId>
+                <version>0.8.14</version>
+                <executions>
+                    <execution>
+                        <id>prepare-agent</id>
+                        <goals><goal>prepare-agent</goal></goals>
+                    </execution>
+                    <execution>
+                        <id>report</id>
+                        <phase>verify</phase>
+                        <goals><goal>report</goal></goals>
+                    </execution>
+                    <execution>
+                        <id>report-aggregate</id>
+                        <phase>verify</phase>
+                        <goals><goal>report-aggregate</goal></goals>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <!-- SBOM -->
+            <plugin>
+                <groupId>org.cyclonedx</groupId>
+                <artifactId>cyclonedx-maven-plugin</artifactId>
+                <version>2.9.1</version>
+                <executions>
+                    <execution>
+                        <id>make-bom</id>
+                        <phase>verify</phase>
+                        <goals><goal>makeBom</goal></goals>
+                    </execution>
+                </executions>
+            </plugin>
+
+
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-compiler-plugin</artifactId>
+                        <version>3.11.0</version>
+                        <configuration>
+                            <parameters>true</parameters>
+                        </configuration>
+                    </plugin>
+
+
+        </plugins>
+    </build>
+
+</project>

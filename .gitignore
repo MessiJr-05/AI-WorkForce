@@ -1,0 +1,29 @@
+target/
+.idea/
+/services/common/.idea/
+/.idea/
+*.iml/
+.env
+.devcontainer/
+
+# Local reference documents and manual DB handoff files
+document/
+evidence/
+zip/
+
+acm-enforcement (2).json
+database-handoff/EI-1055-EI-1056-database-handoff.sql
+
+# Local handoff notes and packaging artifacts
+COMMAND_GATEWAY_AFTER_VALIDATION_PATCH.md
+README_DEPLOYMENT_ORDER.md
+ROOT_POM_REQUIRED_PATCHES.md
+gh.zip
+*-deployment-files.zip
+service-logs-*.zip
+
+# Common local backup / merge artifact files
+*.bak
+*.orig
+*.rej
+*.tmp
